@@ -9,7 +9,7 @@
     sysctl_file: '{{ sysctl_dir }}/{{ sysctl_file }}'
     reload: '{{ sysctl_reload }}'
     state: present
-  loop: '{{ sysctl | dict2items | rejectattr("key", "in", sysctl_removed) }}'
+  loop: '{{ sysctl_params | dict2items | rejectattr("key", "in", sysctl_removed) }}'
   loop_control:
     label: '{{ item.key }}'
   become: true

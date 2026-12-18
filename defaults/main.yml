@@ -7,5 +7,5 @@ sysctl_reload: false
 sysctl_dir: /etc/sysctl.d
 sysctl_file: 90-sysctl.conf
 
-sysctl: {}
+sysctl_params: {}
 sysctl_removed: []

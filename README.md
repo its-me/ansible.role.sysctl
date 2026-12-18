@@ -20,13 +20,13 @@ Files in `/etc/sysctl.d` are applied in name order, so a parameter set in a late
 | `sysctl_reload` | `false` | Apply the file with `sysctl -p` after a change; otherwise the values take effect at the next boot |
 | `sysctl_dir` | `/etc/sysctl.d` | Directory of the file |
 | `sysctl_file` | `90-sysctl.conf` | File name |
-| `sysctl` | `{}` | Parameters to set |
+| `sysctl_params` | `{}` | Parameters to set |
 | `sysctl_removed` | `[]` | Parameters to remove from the file |
 
 ## Usage
 
 ```yaml
-sysctl:
+sysctl_params:
   vm.swappiness: 10
   net.ipv4.ip_forward: 1
 
@@ -40,7 +40,7 @@ As a dependency of another role, with its own file:
 dependencies:
   - role: sysctl
     sysctl_file: 80-app.conf
-    sysctl:
+    sysctl_params:
       fs.file-max: 100000
 ```
 
