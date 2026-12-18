@@ -2,6 +2,20 @@
 # sysctl tasks
 
 
+- name: Add managed header to {{ sysctl_dir ~ "/" ~ sysctl_file }}
+  ansible.builtin.lineinfile:
+    path: '{{ sysctl_dir }}/{{ sysctl_file }}'
+    line: "# {{ lookup('ansible.builtin.config', 'DEFAULT_MANAGED_STR') }}"
+    insertbefore: BOF
+    create: true
+    owner: root
+    group: root
+    mode: '0644'
+  become: true
+  when: sysctl_params | length > 0
+  tags: ['sysctl', 'set']
+
+
 - name: Set sysctl values in {{ sysctl_dir ~ "/" ~ sysctl_file }}
   ansible.posix.sysctl:
     name: '{{ item.key }}'
