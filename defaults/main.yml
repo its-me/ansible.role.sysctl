@@ -2,7 +2,7 @@
 # sysctl defaults
 
 
-sysctl_reload: false
+sysctl_reload: true
 
 sysctl_dir: /etc/sysctl.d
 sysctl_file: 90-sysctl.conf

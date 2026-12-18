@@ -4,7 +4,7 @@ Manages kernel parameters on Debian with sysctl.
 
 ## What it does
 
-- Writes kernel parameters to `<sysctl_dir>/<sysctl_file>`, `/etc/sysctl.d/90-sysctl.conf` by default. With `sysctl_reload` it also applies them right away.
+- Writes kernel parameters to `<sysctl_dir>/<sysctl_file>`, `/etc/sysctl.d/90-sysctl.conf` by default. Applies them right away unless `sysctl_reload` is off.
 - Removes the parameters listed in `sysctl_removed` from the file. The running value stays until the next reboot or until it's set again.
 
 Files in `/etc/sysctl.d` are applied in name order, so a parameter set in a later file overrides this one.
@@ -17,7 +17,7 @@ Files in `/etc/sysctl.d` are applied in name order, so a parameter set in a late
 
 | Variable | Default | Description |
 |---|---|---|
-| `sysctl_reload` | `false` | Apply the file with `sysctl -p` after a change; otherwise the values take effect at the next boot |
+| `sysctl_reload` | `true` | Apply the file with `sysctl -p` after a change; otherwise the values take effect at the next boot |
 | `sysctl_dir` | `/etc/sysctl.d` | Directory of the file |
 | `sysctl_file` | `90-sysctl.conf` | File name |
 | `sysctl_params` | `{}` | Parameters to set |
@@ -54,7 +54,7 @@ dependencies:
 
 ## Testing
 
-The Molecule scenario in `molecule/default` runs the role in an unprivileged Debian container, checks that a second run changes nothing and verifies the files. The container can't change kernel parameters, so the scenario keeps `sysctl_reload` off:
+The Molecule scenario in `molecule/default` runs the role in an unprivileged Debian container, checks that a second run changes nothing and verifies the files. The container can't change kernel parameters, so the scenario turns `sysctl_reload` off:
 
 ```bash
 docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD:$PWD" -w "$PWD" -e HOME=/tmp ghcr.io/its-me/ansible:molecule test

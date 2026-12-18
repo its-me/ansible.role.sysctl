@@ -6,6 +6,8 @@
   hosts: all
   roles:
     - role: its_me.sysctl
+      # /proc/sys is read-only in an unprivileged container
+      sysctl_reload: false
       sysctl_params:
         vm.swappiness: 30
         net.core.somaxconn: 4096
@@ -14,6 +16,7 @@
         - net.ipv4.ip_forward
 
     - role: its_me.sysctl
+      sysctl_reload: false
       sysctl_file: 80-app.conf
       sysctl_params:
         fs.file-max: 100000
