@@ -2,35 +2,24 @@
 # sysctl tasks
 
 
-- name: Create directory of {{ sysctl_file }}
-  ansible.builtin.file:
-    path: '{{ sysctl_file | dirname }}'
-    state: directory
-    owner: root
-    group: root
-    mode: '0755'
-  become: true
-  tags: ['sysctl', 'set', 'remove']
-
-
-- name: Set sysctl values in {{ sysctl_file }}
+- name: Set sysctl values in {{ sysctl_dir ~ "/" ~ sysctl_file }}
   ansible.posix.sysctl:
     name: '{{ item.key }}'
     value: '{{ item.value | string }}'
-    sysctl_file: '{{ sysctl_file }}'
+    sysctl_file: '{{ sysctl_dir }}/{{ sysctl_file }}'
     reload: '{{ sysctl_reload }}'
     state: present
-  loop: '{{ sysctl_add | dict2items | rejectattr("key", "in", sysctl_removed) }}'
+  loop: '{{ sysctl | dict2items | rejectattr("key", "in", sysctl_removed) }}'
   loop_control:
     label: '{{ item.key }}'
   become: true
   tags: ['sysctl', 'set']
 
 
-- name: Remove sysctl values from {{ sysctl_file }}
+- name: Remove sysctl values from {{ sysctl_dir ~ "/" ~ sysctl_file }}
   ansible.posix.sysctl:
     name: '{{ item }}'
-    sysctl_file: '{{ sysctl_file }}'
+    sysctl_file: '{{ sysctl_dir }}/{{ sysctl_file }}'
     reload: '{{ sysctl_reload }}'
     state: absent
   loop: '{{ sysctl_removed }}'

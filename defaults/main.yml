@@ -2,16 +2,10 @@
 # sysctl defaults
 
 
-sysctl_all: {}
-sysctl_env: {}
-sysctl_host: {}
-
-sysctl_removed: []
-
-
-sysctl_file: /etc/sysctl.d/90-sysctl.conf
 sysctl_reload: false
 
+sysctl_dir: /etc/sysctl.d
+sysctl_file: 90-sysctl.conf
 
-# merged by key, host over environment over all; the sysctl role parameter replaces them
-sysctl_add: '{{ sysctl if sysctl is defined else sysctl_all | combine(sysctl_env, sysctl_host) }}'
+sysctl: {}
+sysctl_removed: []
