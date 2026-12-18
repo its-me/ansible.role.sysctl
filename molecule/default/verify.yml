@@ -1,0 +1,27 @@
+---
+# sysctl molecule verify
+
+
+- name: Verify
+  hosts: all
+  tasks:
+    - name: Read sysctl files
+      ansible.builtin.slurp:
+        src: '{{ item }}'
+      register: sysctl_verify_files
+      loop:
+        - /etc/sysctl.d/90-sysctl.conf
+        - /etc/sysctl.d/80-app.conf
+
+    - name: Check values
+      vars:
+        content: '{{ sysctl_verify_files.results | map(attribute="content") | map("b64decode") | map("split") | list }}'
+      ansible.builtin.assert:
+        that:
+          - "'vm.swappiness=30' in content[0]"
+          - "'net.core.somaxconn=4096' in content[0]"
+          - "'net.ipv4.tcp_syncookies=1' in content[0]"
+          - content[0] | select('search', 'ip_forward') | list | length == 0
+          - content[0] | select('search', 'somaxconn') | list | length == 1
+          - "'fs.file-max=100000' in content[1]"
+          - content[1] | select | list | length == 1

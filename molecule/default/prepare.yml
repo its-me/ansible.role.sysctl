@@ -1,0 +1,23 @@
+---
+# sysctl molecule prepare
+
+
+- name: Prepare
+  hosts: all
+  tasks:
+    - name: Install procps for the sysctl command
+      ansible.builtin.apt:
+        name: procps
+        update_cache: true
+
+    - name: Create sysctl directory
+      ansible.builtin.file:
+        path: /etc/sysctl.d
+        state: directory
+        mode: '0755'
+
+    - name: Add sysctl file with an outdated and a removed value
+      ansible.builtin.copy:
+        content: "vm.swappiness=60\nnet.ipv4.ip_forward=1\n"
+        dest: /etc/sysctl.d/90-sysctl.conf
+        mode: '0644'

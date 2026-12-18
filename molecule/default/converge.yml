@@ -1,0 +1,22 @@
+---
+# sysctl molecule converge
+
+
+- name: Converge
+  hosts: all
+  roles:
+    - role: its_me.sysctl
+      sysctl_all:
+        vm.swappiness: 30
+        net.core.somaxconn: 1024
+      sysctl_env:
+        net.core.somaxconn: 4096
+      sysctl_host:
+        net.ipv4.tcp_syncookies: 1
+      sysctl_removed:
+        - net.ipv4.ip_forward
+
+    - role: its_me.sysctl
+      sysctl_file: /etc/sysctl.d/80-app.conf
+      sysctl:
+        fs.file-max: 100000

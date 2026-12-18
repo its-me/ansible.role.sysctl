@@ -1,0 +1,10 @@
+---
+# sysctl meta
+
+
+galaxy_info:
+  standalone: false
+  role_name: sysctl
+  namespace: its_me
+  author: Sergey Kanafyev
+  description: Manages kernel parameters on Debian with sysctl
