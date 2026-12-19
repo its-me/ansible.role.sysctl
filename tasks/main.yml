@@ -5,7 +5,7 @@
 - name: Add managed header to {{ sysctl_dir ~ "/" ~ sysctl_file }}
   ansible.builtin.lineinfile:
     path: '{{ sysctl_dir }}/{{ sysctl_file }}'
-    line: "# {{ lookup('ansible.builtin.config', 'DEFAULT_MANAGED_STR') }}"
+    line: "# {{ ansible_managed | default('Ansible managed') }}"
     insertbefore: BOF
     create: true
     owner: root
